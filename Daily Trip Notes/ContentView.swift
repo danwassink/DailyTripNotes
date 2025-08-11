@@ -8,14 +8,27 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var showingAddTrip = false
+    @StateObject private var tripStore = TripStore()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationView {
+            TripListView()
+                .navigationTitle("Daily Trip Journal")
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarTrailing) {
+                        Button(action: {
+                            showingAddTrip = true
+                        }) {
+                            Image(systemName: "plus")
+                        }
+                    }
+                }
+                .sheet(isPresented: $showingAddTrip) {
+                    AddTripView(tripStore: tripStore)
+                }
         }
-        .padding()
+        .environmentObject(tripStore)
     }
 }
 
